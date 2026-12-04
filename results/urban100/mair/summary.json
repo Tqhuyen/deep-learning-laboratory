@@ -1,0 +1,57 @@
+{
+ "probe": false,
+ "commit": "07d58af10175f52bba0bb6f82edba1ea5d891e12",
+ "cells": [
+  {
+   "dataset": "Kodak24",
+   "sigma": 50,
+   "method": "MaIR",
+   "n": 24,
+   "psnr": 30.051464463381475,
+   "seconds": 35.194931427637734,
+   "published": 30.04,
+   "rerun_gap": 0.011464463381475554,
+   "complete": true,
+   "reproduced": true
+  },
+  {
+   "dataset": "Urban100",
+   "sigma": 25,
+   "method": "MaIR",
+   "n": 100,
+   "psnr": 33.21293716691196,
+   "seconds": 67.21446553230285,
+   "published": 33.22,
+   "rerun_gap": -0.007062833088035347,
+   "complete": true,
+   "reproduced": true
+  },
+  {
+   "dataset": "Urban100",
+   "sigma": 50,
+   "method": "MaIR",
+   "n": 100,
+   "psnr": 30.292276458249468,
+   "seconds": 67.45869319438934,
+   "published": 30.3,
+   "rerun_gap": -0.007723541750532803,
+   "complete": true,
+   "reproduced": true
+  },
+  {
+   "dataset": "Urban100",
+   "sigma": 50,
+   "method": "MaIR+",
+   "n": 12,
+   "psnr": 30.95088610806197,
+   "seconds": 524.3119494318962,
+   "published": 30.41,
+   "rerun_gap": 0.5408861080619687,
+   "complete": true,
+   "reproduced": false
+  }
+ ],
+ "identical_draws": true,
+ "failed_jobs": 0,
+ "minutes": 177.02212603886923
+}

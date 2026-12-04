@@ -30,7 +30,9 @@ ranked.
   - Both margins replicate on fresh noise draws with the settings frozen: **+0.1517 ± 0.0027 dB** at σ = 50 over three
     draws (263 of 264 image–draw pairs better) and +0.1472 / +0.1498 dB at σ = 25 over two, with 88 of 88 images better
     on every draw.
-  - GRL-B is the strongest supervised denoiser without an external prior that releases weights.
+  - GRL-B is the strongest supervised denoiser without an external prior that releases weights. Against a second
+    released model, MaIR (CVPR 2025), rerun on the same draws, the margins are **+0.189 dB** and **+0.378 dB**, with
+    100 of 100 images better at both noise levels.
   - At σ = 15 there is no gain (−0.031 dB, CI covers zero), although the adaptation itself still gains +0.134 dB on a
     cleanly held-out set.
 - **Why earlier "wins" were not real.** A measurement audit, run on two architectures with the denoiser otherwise held
@@ -425,6 +427,19 @@ and is shown only for orientation.
 
   Both methods are scored by the same code on the same pixels, so the protocol effects of 6.5 cancel. What remains is
   the method and the noise draw; the paired interval absorbs the draw.
+- **Paired against a second released model, MaIR (CVPR 2025).** Rerun from its released checkpoints on the same noisy
+  images, MaIR reproduces its paper (33.213 / 30.292 against 33.22 / 30.30; Kodak24 σ 50: 30.051 against 30.04).
+
+  | σ | ours | MaIR | difference | 95 % CI | images better | held-out 88 |
+  |---|---:|---:|---:|---|---:|---:|
+  | 25 | 33.402 | 33.213 | **+0.189** | [+0.167, +0.212] | 100/100 | +0.184, 88/88 |
+  | 50 | 30.671 | 30.292 | **+0.378** | [+0.340, +0.417] | 100/100 | +0.369, 88/88 |
+
+  MaIR's published Urban100 numbers are below GRL-B's, so this is a second comparator rather than a harder one; on
+  identical draws GRL-B's released outputs are 0.124 / 0.158 dB ahead of MaIR, the difference the two papers publish.
+  Tiles and a flip without any adaptation are already ahead of MaIR (+0.047 / +0.230 dB). MaIR+ (×8 self-ensemble) was
+  affordable on 12 images only: its increment over MaIR is +0.109 dB there (12/12), which extrapolates to 30.40 on the
+  full set against our 30.671 ([`../urban100/mair`](../urban100/mair/README.md)).
 - **Replication.** At σ = 50, two fresh draws give +0.1545 / +0.1491 / +0.1515 dB on confirm-88 (draws 0 / 1 / 2),
   mean **+0.1517 dB** with a cross-draw SD of **0.0027 dB**, and 263 of 264 image–draw pairs better. At σ = 25, one
   fresh draw gives +0.1472 / +0.1498 dB on draws 0 / 1, with 88 of 88 images better on both and a per-image ranking
@@ -546,7 +561,7 @@ rescore to its Table 3.
 
 ## 7c. What is missing, and why
 
-Two experiments that a reviewer will ask for were not run, and the paper says so rather than implying they are done.
+Experiments that a reviewer will ask for and their status, stated rather than implied.
 
 - **GainTuning's own loss and parameter set on ADM (§4.3 cites it as the direct prior art).** GainTuning (NeurIPS 2021)
   tunes per-channel gains with a SURE loss and reports that it "does not require early stopping", making it the closest
@@ -557,9 +572,9 @@ Two experiments that a reviewer will ask for were not run, and the paper says so
   SURE loss in all four cells, SURE is negative in three of the four, and the set and σ dependence matches ADM's. That is not GainTuning's estimator, which averages over
   noise realisations and drops its learning rate at step 20, so it does not settle the comparison; what it does show is
   that our loss is not obviously the weak link, and that the harm pattern on small images is not specific to ADM.
-- **A 2025-era released comparator on Urban100.** GRL-B is from 2023. MaIR / MaIR+ (CVPR 2025) publishes checkpoints,
-  and beating it on our draws would make the C1/C2 claims much harder to dismiss. MaIR needs CUDA-only Mamba kernels, so
-  it needs the same GPU access. **Not run**, same cause.
+- ~~**A 2025-era released comparator on Urban100.**~~ **Run:** MaIR (CVPR 2025), from its released checkpoints, on our
+  draws: +0.189 / +0.378 dB in our favour at σ = 25 / 50, 100 of 100 images (Section 6.2). The rerun of IPT-V2 or
+  Hi-IR that was planned first is impossible: neither has released code or weights.
 - **The clipping axis at σ = 50 on Urban100.** The protocol table in 6.5 has that cell missing because the full-grid
   kernel was cancelled at the 12-hour CPU limit.
 

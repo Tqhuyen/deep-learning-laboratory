@@ -24,6 +24,7 @@ the claims ledger and the prior-art table.
 | [`urban100/`](urban100/README.md) | why is the prior weak on large images, and does tiling fix it? | it is context, not averaging (84–88 % of the gain survives single-coverage pixels) |
 | [`urban100/full100/`](urban100/full100/README.md) | what does the frozen pipeline reach on all 100 images? | 33.402 / 30.671 dB at σ 25 / 50, **+0.065 / +0.220 dB** over GRL-B's released outputs, paired |
 | [`urban100/seed_replication/`](urban100/seed_replication/README.md) | do those margins survive fresh noise draws? | yes: three draws at σ 50, two at σ 25, 88/88 images better every time |
+| [`urban100/mair/`](urban100/mair/README.md) | does the margin hold against a second, 2025 released model? | yes: **+0.189 / +0.378 dB** over MaIR rerun on identical draws, 100/100 images at both σ; MaIR reproduces its paper to 0.01 dB |
 | [`adaptation/`](adaptation/README.md) | when does per-image adaptation help? | it is a property of the image (ρ = 0.98 across draws) predicted by one measured deficit (ρ = −0.44…−0.56) |
 | [`capacity_sweep/`](capacity_sweep/README.md) | is the harm a fitting tax or a content effect? | both: varying only the fitted parameter count moves harm and headroom in opposite directions |
 | [`loss_comparison/`](loss_comparison/README.md) | is our loss the weak link against GainTuning's SURE, at equal budget? | R2R beats SURE in all four cells (+0.07…+0.24 dB) on DnCNN; the harm pattern transfers across architectures |

@@ -97,6 +97,8 @@ Pre-registered test on confirm-88, tiles-512 ×2 − whole ×2 (sign-flip test w
   - Paired against GRL-B's *released outputs* on the same images, that is **+0.065 dB** (73/100 images, p = 1·10⁻⁴)
     and **+0.220 dB** (92/100, p < 10⁻⁵); at σ 15 it is −0.031 dB with the interval covering zero.
   - The whole accounting is in [`full100/`](full100/README.md).
+  - Against a second released model, MaIR (CVPR 2025), rerun on the same draws: **+0.189 / +0.378 dB**, 100/100 images
+    at both noise levels ([`mair/`](mair/README.md)).
   - Tiles alone, without adaptation, are still 0.12–0.23 dB behind at σ 15/25; it is the test-time adaptation that
     closes the gap, and only on the two higher noise levels.
 

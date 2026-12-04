@@ -66,7 +66,7 @@ What it found, in the order the evidence forces:
 | One network evaluation is within 0.02 dB of DMID's 1500-evaluation ensemble, and DMID's own multi-evaluation chain is 0.11–0.14 dB *worse* than one step on matched Gaussian noise | −0.128 / −0.137 / −0.114 dB, 0/110 images better | [`diffusion_benchmark/tile_rule`](results/diffusion_benchmark/tile_rule/README.md) |
 | The prior's edge over supervised denoisers is **data scale**: a supervised SwinIR trained on 100 k ImageNet images matches it within ±0.05 dB at σ 25 | 31.84 / 33.14 / 33.44 / 33.21 vs ours 31.86 / 33.12 / 33.49 | [`paper/prior_art.md`](results/paper/prior_art.md) |
 | Grayscale needed a construction: an exact lift with isotropic chroma noise. It gives the first diffusion-prior Set12/BSD68 numbers and beats every released supervised gray denoiser on identical draws | BSD68 32.039 / 29.623 / 26.753; Xformer 68/68 images | [`gray_lift`](results/gray_lift/README.md) |
-| On Urban100 the pipeline beats the strongest *released* supervised model without an external prior, paired on all 100 images | **+0.065 dB** at σ 25, **+0.220 dB** at σ 50; replicated on 3 draws at σ 50 (±0.0027) and 2 at σ 25 | [`urban100/full100`](results/urban100/full100/README.md), [`seed_replication`](results/urban100/seed_replication/README.md) |
+| On Urban100 the pipeline beats the strongest *released* supervised model without an external prior, paired on all 100 images | **+0.065 dB** at σ 25, **+0.220 dB** at σ 50 over GRL-B; replicated on 3 draws at σ 50 (±0.0027) and 2 at σ 25. Over MaIR (CVPR 2025), rerun on the same draws: **+0.189 / +0.378 dB**, 100/100 images | [`urban100/full100`](results/urban100/full100/README.md), [`seed_replication`](results/urban100/seed_replication/README.md), [`mair`](results/urban100/mair/README.md) |
 | At σ 15 there is **no** win, and one measured quantity says why | context deficit −0.082 dB at σ 15 against −0.187 at σ 50 | [`adaptation`](results/adaptation/README.md) |
 | Whether per-image adaptation helps is a property of the *image* (ρ = 0.98 across draws) and is predicted before adapting by that same deficit (ρ = −0.44…−0.56) | deficit and gain rank identically across σ and across datasets | [`adaptation`](results/adaptation/README.md) |
 | The scoring protocol moves a *fixed* denoiser by more than the margins being ranked, and two architectures agree to 0.02 dB | crop 0.04–0.17 dB, RGB→Y 1.6–2.8 dB, clipped input **−0.48 / −0.99 / −2.46 dB** at σ 15/25/50 (up to −3.81); one published ordering reverses | [`measurement_audit`](results/measurement_audit/README.md) |
@@ -174,6 +174,7 @@ deep-learning-laboratory/
 │   ├── urban100_hidden_ensemble.ipynb  CPU: tile gain on pixels without overlap averaging (saved pilots)
 │   ├── urban100_nonlocal_wiener.ipynb  CPU: BM3D Wiener stage with the ADM pilot (oracle gate, then dev-chosen blend)
 │   ├── urban100_full.ipynb  frozen tiles + R2R pipeline: all 100 at σ 15, dev-12 at σ 25 / 50 (4 h 39 min)
+│   ├── urban100_mair.ipynb  MaIR (CVPR 2025) from its released checkpoints on the full-100 noise draws, with gates against its paper (2 h 57 min)
 │   ├── urban100_seed_replication_1.ipynb  Urban100 confirm-88 at σ 50 on a second noise draw, same pipeline
 │   ├── urban100_seed_replication_2.ipynb  the same on a third draw (3-seed standard)
 │   ├── urban100_s25_seed_1.ipynb  Urban100 confirm-88 at σ 25 on a second noise draw
@@ -181,6 +182,7 @@ deep-learning-laboratory/
 │   ├── tile_rule_colour.ipynb  384-px tile rule on CBSD68 / Kodak24 / McMaster at every σ, plus DMID's 3-evaluation chain
 │   ├── denoise_protocol_effects.ipynb  CPU: one denoiser rescored under every protocol; DMID-d vs GRL-B on the same pixels
 │   ├── sure_vs_r2r_cpu.ipynb  CPU: SURE against R2R at equal budget, on DnCNN (a stand-in for the GPU-blocked GainTuning test)
+│   ├── capacity_sweep_dncnn.ipynb  CPU: the same adaptation with 100 / 50 / 25 / 10 % of the gains fitted, to separate headroom from a noise-fitting tax
 │   ├── protocol_effects_restormer.ipynb  CPU: the same grid with Restormer (cancelled at the 12 h limit after Urban100 σ 15)
 │   ├── protocol_effects_restormer_small.ipynb  CPU: the three small sets at σ 15
 │   ├── protocol_effects_restormer_s25.ipynb  CPU: the three small sets at σ 25
@@ -203,7 +205,8 @@ deep-learning-laboratory/
 │   ├── gray_lift/             gray Gaussian denoising with the chroma-noise lift: report, scores
 │   ├── urban100/              Urban100 colour, whole image vs tiles: report, scores, paired tests
 │   │   ├── full100/           Urban100 full 100 images, frozen pipeline, paired against GRL-B's released outputs
-│   │   └── seed_replication/  the σ 50 result on two further noise draws (three-draw standard)
+│   │   ├── seed_replication/  the σ 50 result on two further noise draws (three-draw standard)
+│   │   └── mair/              a second released comparator, MaIR (CVPR 2025), rerun on identical draws
 │   ├── capacity_sweep/        parameter-count sweep separating headroom from a noise-fitting tax: report, scores
 │   ├── loss_comparison/       SURE against R2R at equal budget, on a CPU-sized denoiser: report, scores
 │   ├── measurement_audit/     rescoring released outputs and the cost of the scoring protocol: report, rescored tables

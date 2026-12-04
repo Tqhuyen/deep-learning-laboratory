@@ -26,6 +26,7 @@ Legend for **status**: `supported` means the evidence exists in this repository 
 | **C13** | The adaptation gain is not a noise artefact | [`../urban100/seed_replication`](../urban100/seed_replication/README.md) | three draws, gain +0.1545 / +0.1491 / +0.1515, SD 0.0027; per-image ranking stable at ρ = 0.98 | per-image gains disordering across draws | supported |
 | **C14** | At equal budget on a different architecture, R2R beats a single-probe Monte-Carlo SURE loss, and the harm pattern transfers | [`../loss_comparison`](../loss_comparison/README.md) | 4 cells, 72 cases, on DnCNN-gray with 1,217 gains and 60 steps: R2R − SURE = **+0.136 / +0.065 / +0.317 / +0.180 dB** at BSD68 σ 25/50 and Urban100 σ 25/50; SURE is ≤ 0 in three of four cells and harms 17–75 % of images; R2R captures 52–77 % of the oracle gain on three cells. R2R harms 46 % of BSD68 images at σ 50, the same set- and noise-level pattern as on ADM | a faithful GainTuning reimplementation on the same denoiser beating R2R | supported, with the caveat that this is not GainTuning's own estimator |
 | **C15** | The adaptation's net gain is **headroom minus a noise-fitting tax**, and both terms scale with the number of fitted parameters | [`../capacity_sweep`](../capacity_sweep/README.md) | varying only the fitted share of 1,217 gains (100/50/25/10 %): harm on BSD68 σ 50 falls monotonically from −0.070 to −0.006 dB and the harm rate from 46 % to 8 % (10 % vs 100 %: +0.064 dB, 22/24 images, p = 1.5·10⁻⁵), while Urban100 gain falls monotonically from +0.262 to +0.141 (σ 25, p = 4.7·10⁻⁴) and +0.183 to +0.100 (σ 50). BSD68 σ 25 is flat (−0.007, p = 0.17) | a cell where removing parameters lowers the gain while the 100 % arm harms, or the reverse | supported on DnCNN; the pre-registered "10 % reaches ≥ 0" clause fails by 0.0058 dB |
+| **C16** | On Urban100 colour at σ = 25 and 50 the pipeline is also ahead of a second released supervised model without an external prior, MaIR (CVPR 2025), rerun on identical draws | [`../urban100/mair`](../urban100/mair/README.md), `scores.csv` | **+0.189 dB** [+0.167, +0.212] at σ 25 and **+0.378 dB** [+0.340, +0.417] at σ 50, **100/100** images at both, sign-flip p < 10⁻⁵; held-out 88: +0.184 / +0.369, 88/88. MaIR reproduces its paper (33.213 / 30.292 against 33.22 / 30.30; Kodak24 σ 50 30.051 against 30.04). Tiles ×2 without adaptation: +0.047 / +0.230 | MaIR from the authors' own compiled scan scoring higher than this rerun by more than the margin; or MaIR+ on the full 100 exceeding 30.671 | supported, one draw; MaIR+ measured on 12 images only (+0.109 dB over MaIR), so the statement does not cover MaIR+ |
 
 ## Explicitly not claimed
 
@@ -46,7 +47,11 @@ Legend for **status**: `supported` means the evidence exists in this repository 
 1. ~~The 3-seed replication fails.~~ **Run and passed:** +0.1545 / +0.1491 / +0.1515 dB on draws 0 / 1 / 2, pooled
    263/264 image–draw pairs, p < 10⁻⁵. C2 is a three-draw result. C1 (σ 25) was replicated on one further draw (+0.1472 / +0.1498 dB,
    88/88 images on both).
-2. **A released model without an external prior beats us on these pixels.** MaIR / MaIR+ publishes checkpoints. If one
-   of them, rerun on our draws, exceeds 33.402 / 30.671, C1 and C2 are void.
+2. ~~A released model without an external prior beats us on these pixels.~~ **Run for MaIR (CVPR 2025) and passed:**
+   rerun from its released checkpoints on our draws it scores 33.213 / 30.292 (published 33.22 / 30.30) against our
+   33.402 / 30.671, i.e. **+0.189 / +0.378 dB** in our favour, 100/100 images at both σ and 88/88 on the held-out
+   images ([`../urban100/mair`](../urban100/mair/README.md)). MaIR+ was run on 12 images only (+0.109 dB over MaIR
+   there); a full-set statement about MaIR+ is an extrapolation. IPT-V2 and Hi-IR, which publish the best Urban100
+   σ 50 numbers without an external prior, release no weights, so the condition stays open for them.
 3. ~~A copy-level defect in Urban100.~~ **Checked:** Restormer reproduces its published Urban100 σ 15 number, 35.133
    against 35.13. Our copy is the standard one.
