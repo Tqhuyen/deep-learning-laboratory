@@ -190,6 +190,8 @@ deep-learning-laboratory/
 │   ├── r2r_capacity_dev.ipynb  shelved: R2R parameter subsets on DIV2K crops (cannot separate size from content)
 │   ├── adaptation_gate_urban100.ipynb  per-image gain tuning of ADM: oracles, R2R, transfer probe (4 images)
 │   ├── adaptation_dev12.ipynb  R2R gain tuning on the 12 Urban100 dev images, σ 25 / 50, 30–90 steps
+│   ├── colab_mechanism_ablation.ipynb  Colab / T4: one mechanism swapped into small GPTs trained from scratch, on probe tasks (worked example: DyT)
+│   ├── colab_mechanism_surgery.ipynb  Colab / T4: one mechanism swapped into frozen distilgpt2, only the new modules distilled (worked example: DyT)
 │   └── adaptation_confirm.ipynb  R2R gain tuning with frozen settings: Urban100 confirm-88, Kodak24 / McMaster σ 50
 ├── results/               one directory per study; results/README.md indexes them
 │   ├── recurrent_comparison/  reports, figures and report.html
