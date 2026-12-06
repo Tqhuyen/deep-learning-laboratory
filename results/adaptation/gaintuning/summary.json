@@ -1,0 +1,298 @@
+{
+ "kernels": {
+  "adaptation-gaintuning-probe": {
+   "minutes": {
+    "downloads": 1.5168208797772726,
+    "sure gate": 2.2366552790006002,
+    "stage 1": 41.66770414908727,
+    "stage 2": 9.389718373616536e-06
+   }
+  },
+  "adaptation-gaintuning": {
+   "minutes": {
+    "downloads": 2.647990663846334,
+    "sure gate": 3.114958186944326,
+    "stage 1": 197.00258151690164,
+    "stage 2": 313.0036906639735
+   },
+   "failed": [
+    "(8, 50, [('SURE, GainTuning recipe', 0.0001), ('SURE, GainTuning recipe', 0.001), ('SURE, GainTuning recipe', 0.01)])"
+   ]
+  },
+  "adaptation-sure-ours": {
+   "minutes": {
+    "downloads": 3.477715174357096,
+    "sure gate": 2.8152525504430135,
+    "stage 1": 0.00027904510498046877,
+    "stage 2": 275.33723758856456
+   },
+   "failed": []
+  }
+ },
+ "gate": [
+  {
+   "sigma": 50,
+   "crops": 44,
+   "mse": 0.0003863894138372747,
+   "sure": 0.0003782794378714278,
+   "z": -0.4761641294827526,
+   "eps": 0.00014,
+   "eps_sound": true,
+   "valid": true,
+   "div@0.00014": 0.010412174329923635,
+   "div@0.001": 0.01041512382587164,
+   "div@0.01": 0.010441890319766984
+  },
+  {
+   "sigma": 25,
+   "crops": 44,
+   "mse": 0.00021290913785130462,
+   "sure": 0.00021102577956259703,
+   "z": -0.3426690669342503,
+   "eps": 0.00014,
+   "eps_sound": true,
+   "valid": true,
+   "div@0.00014": 0.021708408079575747,
+   "div@0.001": 0.021709495864342898,
+   "div@0.01": 0.021746819754215805
+  }
+ ],
+ "eps": {
+  "50": 0.00014,
+  "25": 0.00014
+ },
+ "gaintuning_lr": 0.01,
+ "tuning": [
+  {
+   "lr": 0.0001,
+   "mean": 0.015268913303871605,
+   "min": 0.007565972241472707,
+   "size": 7
+  },
+  {
+   "lr": 0.001,
+   "mean": 0.06425783450624019,
+   "min": 0.031434265540454476,
+   "size": 7
+  },
+  {
+   "lr": 0.01,
+   "mean": 0.11100164826162436,
+   "min": 0.02430785432810012,
+   "size": 7
+  }
+ ],
+ "unadapted_max_abs_vs_stored": {
+  "development": 4.009589453346507e-06,
+  "held_out": 4.864648843749819e-06
+ },
+ "probe_frozen_pipeline_max_abs_vs_stored": 3.4593629081314248e-06,
+ "means": [
+  {
+   "sigma": 25,
+   "arm": "R2R, our recipe",
+   "n": 18,
+   "psnr": 33.65626833333333,
+   "gain": 0.14291222222222263,
+   "seconds": NaN,
+   "peak_gib": NaN
+  },
+  {
+   "sigma": 25,
+   "arm": "SURE, GainTuning recipe",
+   "n": 18,
+   "psnr": 33.64517612461485,
+   "gain": 0.13182079943574285,
+   "seconds": 1005.6653722259733,
+   "peak_gib": 9.273667812347412
+  },
+  {
+   "sigma": 25,
+   "arm": "SURE, our recipe",
+   "n": 18,
+   "psnr": 33.658274221557974,
+   "gain": 0.1449188963788636,
+   "seconds": 899.3991210328209,
+   "peak_gib": 9.274506092071531
+  },
+  {
+   "sigma": 25,
+   "arm": "unadapted",
+   "n": 18,
+   "psnr": 33.513355325179106,
+   "gain": 0.0,
+   "seconds": 13.117094874382019,
+   "peak_gib": NaN
+  },
+  {
+   "sigma": 50,
+   "arm": "R2R, our recipe",
+   "n": 18,
+   "psnr": 30.958373333333334,
+   "gain": 0.15793444444444438,
+   "seconds": NaN,
+   "peak_gib": NaN
+  },
+  {
+   "sigma": 50,
+   "arm": "SURE, GainTuning recipe",
+   "n": 18,
+   "psnr": 30.928155629911423,
+   "gain": 0.12771645863461362,
+   "seconds": 1001.3414271142748,
+   "peak_gib": 9.27290153503418
+  },
+  {
+   "sigma": 50,
+   "arm": "SURE, our recipe",
+   "n": 18,
+   "psnr": 30.939094173774592,
+   "gain": 0.13865500249778362,
+   "seconds": 899.5503785875109,
+   "peak_gib": 9.2737398147583
+  },
+  {
+   "sigma": 50,
+   "arm": "unadapted",
+   "n": 18,
+   "psnr": 30.800439171276814,
+   "gain": 0.0,
+   "seconds": 12.985502031114367,
+   "peak_gib": NaN
+  }
+ ],
+ "contrasts": [
+  {
+   "sigma": 25,
+   "contrast": "R2R, our recipe − SURE, GainTuning recipe",
+   "n": 18,
+   "mean": 0.011092208718482746,
+   "lo": 0.005931115459048522,
+   "hi": 0.016476400817838428,
+   "better": 15,
+   "worse_005": 0,
+   "p": 0.000685
+  },
+  {
+   "sigma": 25,
+   "contrast": "R2R, our recipe − SURE, our recipe",
+   "n": 18,
+   "mean": -0.002005888224638418,
+   "lo": -0.007258380275619948,
+   "hi": 0.0035856282208403026,
+   "better": 7,
+   "worse_005": 0,
+   "p": 0.492565
+  },
+  {
+   "sigma": 25,
+   "contrast": "SURE, our recipe − SURE, GainTuning recipe",
+   "n": 18,
+   "mean": 0.013098096943121165,
+   "lo": 0.006239197067203304,
+   "hi": 0.018674231597133942,
+   "better": 16,
+   "worse_005": 0,
+   "p": 0.001475
+  },
+  {
+   "sigma": 25,
+   "contrast": "R2R, our recipe − unadapted",
+   "n": 18,
+   "mean": 0.1429130081542256,
+   "lo": 0.08889291022511155,
+   "hi": 0.214602434996335,
+   "better": 18,
+   "worse_005": 0,
+   "p": 5e-06
+  },
+  {
+   "sigma": 25,
+   "contrast": "SURE, GainTuning recipe − unadapted",
+   "n": 18,
+   "mean": 0.13182079943574287,
+   "lo": 0.0778450285820654,
+   "hi": 0.20523077197864892,
+   "better": 17,
+   "worse_005": 0,
+   "p": 1.5e-05
+  },
+  {
+   "sigma": 25,
+   "contrast": "SURE, our recipe − unadapted",
+   "n": 18,
+   "mean": 0.14491889637886401,
+   "lo": 0.0924004329152855,
+   "hi": 0.21330321026454555,
+   "better": 18,
+   "worse_005": 0,
+   "p": 5e-06
+  },
+  {
+   "sigma": 50,
+   "contrast": "R2R, our recipe − SURE, GainTuning recipe",
+   "n": 18,
+   "mean": 0.030217703421908167,
+   "lo": 0.01837246057255354,
+   "hi": 0.04308247526866285,
+   "better": 16,
+   "worse_005": 0,
+   "p": 3e-05
+  },
+  {
+   "sigma": 50,
+   "contrast": "R2R, our recipe − SURE, our recipe",
+   "n": 18,
+   "mean": 0.019279159558737134,
+   "lo": 0.008411098488398366,
+   "hi": 0.03140880474737054,
+   "better": 13,
+   "worse_005": 0,
+   "p": 0.003185
+  },
+  {
+   "sigma": 50,
+   "contrast": "SURE, our recipe − SURE, GainTuning recipe",
+   "n": 18,
+   "mean": 0.010938543863171033,
+   "lo": 0.0040398408416656845,
+   "hi": 0.017594514828438698,
+   "better": 14,
+   "worse_005": 0,
+   "p": 0.0071
+  },
+  {
+   "sigma": 50,
+   "contrast": "R2R, our recipe − unadapted",
+   "n": 18,
+   "mean": 0.157934162056521,
+   "lo": 0.10499332928016264,
+   "hi": 0.22354087444231474,
+   "better": 18,
+   "worse_005": 0,
+   "p": 5e-06
+  },
+  {
+   "sigma": 50,
+   "contrast": "SURE, GainTuning recipe − unadapted",
+   "n": 18,
+   "mean": 0.12771645863461284,
+   "lo": 0.07852840642888752,
+   "hi": 0.19028034771081223,
+   "better": 18,
+   "worse_005": 0,
+   "p": 5e-06
+  },
+  {
+   "sigma": 50,
+   "contrast": "SURE, our recipe − unadapted",
+   "n": 18,
+   "mean": 0.13865500249778387,
+   "lo": 0.08898986165604712,
+   "hi": 0.1992133999598783,
+   "better": 18,
+   "worse_005": 0,
+   "p": 5e-06
+  }
+ ]
+}
