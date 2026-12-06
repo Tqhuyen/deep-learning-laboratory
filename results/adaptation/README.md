@@ -96,7 +96,10 @@ variables at once:
   - σ = 15;
   - a test that separates content from size and passes per pixel: Urban100 images cropped to Kodak / McMaster size,
     and large non-repetitive images (DIV2K-valid at full resolution);
-  - GainTuning's own loss and parameter set on ADM, the direct prior-art baseline.
+  - ~~GainTuning's own loss and parameter set on ADM, the direct prior-art baseline.~~ **Run:**
+    [`gaintuning/`](gaintuning/README.md). At our budget its recipe recovers 92 % / 81 % of the R2R gain on 18
+    held-out images; ours is ahead by +0.011 / +0.030 dB, below the pre-registered margin. Swapping the loss alone
+    moves the result by ≤ 0.02 dB, and the same images gain under every arm (ρ = 0.91–0.99).
 
 ## What predicts whether adaptation helps on ADM: the context deficit
 

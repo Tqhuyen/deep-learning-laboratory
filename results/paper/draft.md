@@ -47,7 +47,8 @@ ranked.
   ranks identically across noise draws, ρ = 0.98) and is predicted before adapting by one measured quantity, the prior's
   context deficit (ρ = −0.44 to −0.56 within each σ; deficit and gain rank identically across σ and across datasets).
   That predictor holds within ADM; the same set and σ pattern also appears on a convolutional denoiser with no context
-  deficit at all, so it is not offered as a general law.
+  deficit at all, so it is not offered as a general law. The adaptation step itself is not new: GainTuning's loss and
+  parameter set, run on the same prior at the same budget, recover 81–92 % of its gain.
 - **Limit.** A supervised network refined with CLIP features (PTG-RM) remains 0.1–0.3 dB ahead in most cells.
 
 ## 1. Introduction
@@ -178,7 +179,8 @@ Best published colour PSNR at σ = 15 / 25 / 50, verified against the papers' ta
 * **Overlapping patch inference for diffusion restoration.** WeatherDiffusion, StableSR, and patch-based diffusion
   priors (Hu et al. 2024).
 * **Per-image gain adaptation.** GainTuning (Mohan et al., NeurIPS 2021) adapts per-channel gains on one test image.
-  It gains most on Urban100's repetitive images.
+  It gains most on Urban100's repetitive images. Our adaptation step is of this class. Run on ADM at our budget, its
+  loss and parameter set recover 81–92 % of our gain (Section 4.3), so we claim no novelty for the step itself.
 * **Single-image test-time adaptation of denoisers.** LAN (CVPR 2024), TTAD (ICCV 2025), SCD and DDIP.
 
 **Test-time and calibration methods.** These choose a denoiser's hyper-parameters without ground truth: Monte-Carlo
@@ -268,6 +270,26 @@ the result against the CSVs beside it.
   - At matched 60 steps R2R reaches 55 % of the oracle, below the pre-registered 60 % gate. The gate was passed by
     comparing 90 R2R steps with 60 oracle steps.
   - The adaptation is image-specific: parameters transferred to another image lose 0.10 dB.
+- **Against GainTuning, measured** ([`../adaptation/gaintuning`](../adaptation/gaintuning/README.md)). On 18
+  held-out Urban100 images and identical draws, three arms at equal forward passes: ours; Monte-Carlo SURE with
+  GainTuning's parameter set (gains only) and schedule shape, its learning rate re-tuned on development images; and
+  SURE inside our recipe.
+
+  | σ | unadapted | R2R, ours | SURE, GainTuning recipe | SURE, our recipe |
+  |---|---:|---:|---:|---:|
+  | 25 | 33.513 | 33.656 | 33.645 | 33.658 |
+  | 50 | 30.800 | 30.958 | 30.928 | 30.939 |
+
+  - Ours is ahead of GainTuning's recipe by +0.011 dB (15/18 images, p = 7·10⁻⁴) and +0.030 dB (16/18, p = 3·10⁻⁵).
+    The pre-registered margin, 0.03 dB at both σ, is not met. We therefore describe the step as GainTuning-class.
+  - The loss barely matters on this prior: R2R − SURE inside our recipe is −0.002 dB (p = 0.49) and +0.019 dB
+    (p = 0.003). The R2R advantage measured on DnCNN ([`../loss_comparison`](../loss_comparison/README.md)) does
+    not transfer.
+  - The same images gain under every arm (ρ = 0.91–0.99 between arms), consistent with the gain being a property of
+    the image.
+  - Caveats: GainTuning at its own budget (about 3.7 GPU-hours per image here) was not run; its tuned learning rate
+    sits at the edge of the grid; n = 18, one draw. R2R is the cheaper of the two as implemented (one fp16 pass
+    against two fp32 passes, about 5 against 15–17 GPU-minutes).
 - **Where it fails, and why.** On gray BSD68 / Set12 at σ = 50, the same loss in the gray domain, with a lifted input,
   *loses* 0.22 / 1.19 dB. It also loses on Kodak24 (−0.02) and McMaster (−0.09) at σ = 50.
   - **Not size.** Inside Urban100's 88 held-out images the gain does not grow with image size (Spearman −0.10 / −0.12),
@@ -563,15 +585,13 @@ rescore to its Table 3.
 
 Experiments that a reviewer will ask for and their status, stated rather than implied.
 
-- **GainTuning's own loss and parameter set on ADM (§4.3 cites it as the direct prior art).** GainTuning (NeurIPS 2021)
-  tunes per-channel gains with a SURE loss and reports that it "does not require early stopping", making it the closest
-  work to our adaptation. **Not run on ADM:** the week's 30 GPU-hours are spent ("Maximum weekly GPU quota of 30.00 hours reached")
-  after five batch kernels, and this run needs a further 7–10.
-  **Partly answered elsewhere.** On a CPU-sized denoiser at equal budget
-  ([`../loss_comparison`](../loss_comparison/README.md)), R2R gains 0.065–0.317 dB more than a single-probe Monte-Carlo
-  SURE loss in all four cells, SURE is negative in three of the four, and the set and σ dependence matches ADM's. That is not GainTuning's estimator, which averages over
-  noise realisations and drops its learning rate at step 20, so it does not settle the comparison; what it does show is
-  that our loss is not obviously the weak link, and that the harm pattern on small images is not specific to ADM.
+- ~~**GainTuning's own loss and parameter set on ADM (§4.3 cites it as the direct prior art).**~~ **Run**, at our
+  budget: on 18 held-out Urban100 images its recipe recovers 92 % / 81 % of our adaptation gain at σ = 25 / 50, and
+  our R2R recipe is ahead by +0.011 / +0.030 dB, below the pre-registered margin of 0.03 dB at both σ (Section 4.3).
+  We claim no novelty for the adaptation step. On ADM, swapping R2R for SURE inside our recipe moves the result by at
+  most 0.02 dB, so the larger R2R advantage found on DnCNN ([`../loss_comparison`](../loss_comparison/README.md),
+  0.065–0.317 dB) is specific to that setting. **Still not run:** GainTuning at its published budget, its other two
+  losses, a learning rate above 10⁻², and the sets where R2R harms (Kodak24, McMaster, gray).
 - ~~**A 2025-era released comparator on Urban100.**~~ **Run:** MaIR (CVPR 2025), from its released checkpoints, on our
   draws: +0.189 / +0.378 dB in our favour at σ = 25 / 50, 100 of 100 images (Section 6.2). The rerun of IPT-V2 or
   Hi-IR that was planned first is impossible: neither has released code or weights.

@@ -69,6 +69,7 @@ What it found, in the order the evidence forces:
 | On Urban100 the pipeline beats the strongest *released* supervised model without an external prior, paired on all 100 images | **+0.065 dB** at σ 25, **+0.220 dB** at σ 50 over GRL-B; replicated on 3 draws at σ 50 (±0.0027) and 2 at σ 25. Over MaIR (CVPR 2025), rerun on the same draws: **+0.189 / +0.378 dB**, 100/100 images | [`urban100/full100`](results/urban100/full100/README.md), [`seed_replication`](results/urban100/seed_replication/README.md), [`mair`](results/urban100/mair/README.md) |
 | At σ 15 there is **no** win, and one measured quantity says why | context deficit −0.082 dB at σ 15 against −0.187 at σ 50 | [`adaptation`](results/adaptation/README.md) |
 | Whether per-image adaptation helps is a property of the *image* (ρ = 0.98 across draws) and is predicted before adapting by that same deficit (ρ = −0.44…−0.56) | deficit and gain rank identically across σ and across datasets | [`adaptation`](results/adaptation/README.md) |
+| The adaptation step itself is not new: GainTuning's loss and parameter set, run on the same prior at the same budget, recover 81–92 % of its gain | ours − GainTuning recipe **+0.011 / +0.030 dB** on 18 held-out images, below the pre-registered 0.03 dB margin; swapping the loss alone moves ≤ 0.02 dB | [`adaptation/gaintuning`](results/adaptation/gaintuning/README.md) |
 | The scoring protocol moves a *fixed* denoiser by more than the margins being ranked, and two architectures agree to 0.02 dB | crop 0.04–0.17 dB, RGB→Y 1.6–2.8 dB, clipped input **−0.48 / −0.99 / −2.46 dB** at σ 15/25/50 (up to −3.81); one published ordering reverses | [`measurement_audit`](results/measurement_audit/README.md) |
 
 Two conventions make the results checkable:
@@ -192,6 +193,7 @@ deep-learning-laboratory/
 │   ├── r2r_capacity_dev.ipynb  shelved: R2R parameter subsets on DIV2K crops (cannot separate size from content)
 │   ├── adaptation_gate_urban100.ipynb  per-image gain tuning of ADM: oracles, R2R, transfer probe (4 images)
 │   ├── adaptation_dev12.ipynb  R2R gain tuning on the 12 Urban100 dev images, σ 25 / 50, 30–90 steps
+│   ├── adaptation_gaintuning.ipynb  GainTuning's SURE loss and gains-only recipe on ADM against the frozen R2R pipeline, 18 held-out images (probe 47 min, 8 h 36 min, 4 h 43 min)
 │   ├── colab_mechanism_ablation.ipynb  Colab / T4: one mechanism swapped into small GPTs trained from scratch, on probe tasks (worked example: DyT)
 │   ├── colab_mechanism_surgery.ipynb  Colab / T4: one mechanism swapped into frozen distilgpt2, only the new modules distilled (worked example: DyT)
 │   └── adaptation_confirm.ipynb  R2R gain tuning with frozen settings: Urban100 confirm-88, Kodak24 / McMaster σ 50
@@ -210,7 +212,7 @@ deep-learning-laboratory/
 │   ├── capacity_sweep/        parameter-count sweep separating headroom from a noise-fitting tax: report, scores
 │   ├── loss_comparison/       SURE against R2R at equal budget, on a CPU-sized denoiser: report, scores
 │   ├── measurement_audit/     rescoring released outputs and the cost of the scoring protocol: report, rescored tables
-│   ├── adaptation/            per-image R2R adaptation of the one-step denoiser: report, gate scores
+│   ├── adaptation/            per-image R2R adaptation of the one-step denoiser: report, gate scores; gaintuning/ compares it with GainTuning's recipe
 │   └── paper/                 draft, claims.md (every claim with its evidence and falsification condition), prior_art.md
 ├── data/                   tiny Shakespeare, SST-2 fixture, prepare_sst2.py
 │   ├── free_models.json    snapshot of free chat models (37 providers)

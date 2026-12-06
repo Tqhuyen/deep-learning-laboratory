@@ -66,8 +66,11 @@ What the experiment does establish is narrower and still useful:
 3. **Headroom exists.** The oracle reaches +0.07 to +0.29 dB with 1,217 gains, and R2R captures 52 % of it on BSD68
    σ 25 and 77 % on Urban100 σ 25 — but only 44 % on Urban100 σ 50 and none on BSD68 σ 50.
 
-The experiment that would settle the GainTuning question — their estimator and schedule on ADM — still needs GPU hours
-and is listed as not run in [`../paper/draft.md`](../paper/draft.md) §7c.
+**Run since, and it changes point 1** ([`../adaptation/gaintuning`](../adaptation/gaintuning/README.md)). On ADM, at
+equal forward passes on 18 held-out Urban100 images, a single-probe Monte-Carlo SURE inside our recipe is within
+0.02 dB of R2R (−0.002 dB at σ 25, +0.019 at σ 50) and harms no image, and GainTuning's parameter set and schedule
+shape recover 81–92 % of the R2R gain. The gap measured here is therefore specific to this setting. It is not evidence
+that R2R is the better loss in general, and "not the weak link" should be read as "not the weak link on DnCNN".
 
 ## Three failed attempts, and what caught them
 
