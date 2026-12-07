@@ -108,8 +108,8 @@ does not predict the gain (Spearman −0.10 / −0.12), and the threshold had be
 here is a predictor measured on 88 images, replicated across noise draws, and cross-checked across four set/σ cells — and
 the capacity idea itself is later rehabilitated in a *measured* form, at the end of this file.
 
-**The predictor is the context deficit**, measured before any adaptation: `tile gain = PSNR(whole ×1) − PSNR(512-px
-tiles ×2)`. It costs two extra forward passes and says how much the frozen prior's context mismatch costs *this*
+**The predictor is the context deficit**, measured before any adaptation but with the clean image (it is a PSNR difference, so it is not a deployable pre-check): `tile gain = PSNR(whole ×1) − PSNR(512-px
+tiles ×2)`. It costs two extra forward passes plus the clean reference and says how much the frozen prior's context mismatch costs *this*
 image.
 
 ### Within Urban100 (n = 88), σ 50

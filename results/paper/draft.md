@@ -44,7 +44,7 @@ ranked.
 - **Per-image adaptation (test-time training), and why it works where it does.** Recorrupted-to-Recorrupted tuning of
   0.04 % of the network on the noisy image alone adds +0.15 dB on Urban100, improving all 88 held-out images, and loses
   on Kodak24, McMaster and gray images. Whether it helps is a reproducible property of the *image* (per-image gain
-  ranks identically across noise draws, ρ = 0.98) and is predicted before adapting by one measured quantity, the prior's
+  ranks identically across noise draws, ρ = 0.98) and is predicted, before any adaptation but using the clean image, by one measured quantity, the prior's
   context deficit (ρ = −0.44 to −0.56 within each σ; deficit and gain rank identically across σ and across datasets).
   That predictor holds within ADM; the same set and σ pattern also appears on a convolutional denoiser with no context
   deficit at all, so it is not offered as a general law. The adaptation step itself is not new: GainTuning's loss and
@@ -308,8 +308,9 @@ the result against the CSVs beside it.
   - **Across sets.** Urban100's deficit is −0.19 dB at σ = 50, against −0.03 (Kodak24) and −0.02 (McMaster); the rank
     correlation between deficit and adaptation gain over the four measured cells is −1.0. The two sets with a deficit
     below 0.03 dB are exactly the two where adaptation loses.
-  - **A cheap pre-check.** The deficit costs two forward passes, so whether to adapt can be decided before paying its
-    4.3 GPU-minutes.
+  - **Not a deployable pre-check, as measured.** The deficit is a PSNR difference, so it needs the clean image; it
+    predicts which images gain but cannot decide whether to adapt on a real noisy input. A label-free proxy (for
+    example the distance between the whole-image and tiled estimates, or a SURE difference) has not been tested.
   - **And the deficit is not the whole mechanism.** The same adaptation on DnCNN — no attention, no context deficit —
     shows the same set and σ pattern (+0.262 / +0.183 dB on Urban100 at σ 25 / 50 against +0.036 / −0.070 on BSD68,
     [`../loss_comparison`](../loss_comparison/README.md)). Varying *only* the share of parameters fitted separates the
@@ -421,8 +422,8 @@ and is shown only for orientation.
   reports no BSD68 result.
 - **Identical draws.**
   - Our reruns of Restormer-gray and Xformer reproduce their papers to 0.005 dB.
-  - Seeds 0–2: the lift beats Restormer-gray on 204/204 BSD68 pairs and 35/36 Set12 pairs, by +0.08 to +0.23 dB. It
-    beats SCUNet-gray on every pair.
+  - Seeds 0–2: the lift beats Restormer-gray on 204/204 BSD68 pairs and 35/36 Set12 pairs, by +0.08 to +0.23 dB.
+    No paired claim is made against SCUNet-gray (its BSD68 rerun does not reproduce, Section 6.5).
   - Seed 0: it beats Xformer, the strongest released DFWB network at σ = 25 / 50, on 68/68 BSD68 images at every σ
     (+0.06 / +0.08 / +0.11 dB) and on 9–11 of 12 Set12 images.
 
@@ -608,7 +609,7 @@ Everything else in [`claims.md`](claims.md) has the evidence attached to it.
   ICLR 2023) matches ADM ×2 within ±0.05 dB at σ = 25 on all four colour sets, so ADM's edge over DFWB-trained networks
   is a training-data effect.
   The paired evidence that *is* claimed is limited to reruns of released models on identical data: GRL-B on Urban100
-  (+0.065 / +0.220 dB at σ 25 / 50, Section 6.2), Xformer, Restormer, SCUNet and DRUNet on gray, and GRL-B on Set12
+  (+0.065 / +0.220 dB at σ 25 / 50, Section 6.2), Xformer and Restormer on gray, and GRL-B on Set12
   σ 50. Unpaired margins over published numbers are not claimed anywhere in this paper.
 * **Mechanisms are not established.**
   * The tile gain is not separated between attention token count and local normalisation statistics. Overlap
